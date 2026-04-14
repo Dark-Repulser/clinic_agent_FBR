@@ -1,0 +1,7 @@
+# Versiones pinadas para evitar incompatibilidades de API
+mcp>=1.0.0,<2.0.0
+psycopg2-binary>=2.9.9
+httpx>=0.27.0
+starlette>=0.40.0,<0.46.0
+uvicorn[standard]>=0.30.0
+anyio>=4.4.0

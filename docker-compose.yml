@@ -1,0 +1,76 @@
+version: "3.9"
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: clinic_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: clinica
+      POSTGRES_USER: clinic_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-clinic_secret}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinic_user -d clinica"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mcp-servers:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    container_name: clinic_mcp
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://clinic_user:${DB_PASSWORD:-clinic_secret}@postgres:5432/clinica
+      WORKSPACE_PATH: /workspace
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_FILE: /logs/mcp.log
+    volumes:
+      - ./workspace:/workspace
+      - ./logs:/logs
+    ports:
+      - "8001:8001"   # filesystem
+      - "8002:8002"   # database
+      - "8003:8003"   # api
+      - "8004:8004"   # calculator
+      - "8005:8005"   # report (consolidado)
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8005/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clinic_agent
+    restart: unless-stopped
+    depends_on:
+      mcp-servers:
+        condition: service_healthy
+    environment:
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}   # ← único cambio vs versión Gemini
+      MODEL: ${MODEL:-gemini-2.5-flash}
+      MCP_HOST: mcp-servers
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_FILE: /logs/agent.log
+    volumes:
+      - ./logs:/logs
+    ports:
+      - "8000:8000"   # ADK Web UI → http://localhost:8000
+    command: adk web /app --host 0.0.0.0 --port 8000
+
+volumes:
+  postgres_data:

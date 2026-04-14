@@ -1,0 +1,5 @@
+{"timestamp": "2026-04-13T22:57:26.211587+00:00", "level": "INFO", "logger": "filesystem", "pid": 1, "message": "filesystem MCP server iniciado", "server": "filesystem", "workspace": "/workspace", "port": 8001}
+{"timestamp": "2026-04-13T22:57:26.297536+00:00", "level": "INFO", "logger": "database", "pid": 1, "message": "database MCP server iniciado", "server": "database", "port": 8002}
+{"timestamp": "2026-04-13T22:57:26.300082+00:00", "level": "INFO", "logger": "api", "pid": 1, "message": "api MCP server iniciado", "server": "api", "port": 8003}
+{"timestamp": "2026-04-13T22:57:26.301585+00:00", "level": "INFO", "logger": "calculator", "pid": 1, "message": "calculator MCP server iniciado", "server": "calculator", "port": 8004}
+{"timestamp": "2026-04-13T22:57:26.303489+00:00", "level": "INFO", "logger": "report", "pid": 1, "message": "report MCP server iniciado", "server": "report", "port": 8005}

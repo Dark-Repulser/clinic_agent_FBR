@@ -1,0 +1,3 @@
+{"timestamp": "2026-04-13T22:57:52.999582+00:00", "level": "INFO", "logger": "agent", "pid": 1, "message": "inicializando agente clínico", "server": "agent", "model": "gemini-2.5-flash", "mcp_host": "mcp-servers"}
+{"timestamp": "2026-04-13T22:57:53.000746+00:00", "level": "INFO", "logger": "agent", "pid": 1, "message": "agente listo", "server": "agent", "model": "gemini-2.5-flash", "tools": 1}
+{"timestamp": "2026-04-13T22:57:53.134664+00:00", "level": "INFO", "logger": "google_adk.google.adk.models.google_llm", "pid": 1, "message": "Sending out request, model: gemini-2.5-flash, backend: GoogleLLMVariant.GEMINI_API, stream: False"}
